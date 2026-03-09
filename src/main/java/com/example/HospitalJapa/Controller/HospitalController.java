@@ -3,6 +3,7 @@ import com.example.HospitalJapa.Model.Hospital;
 import com.example.HospitalJapa.Service.HospitalService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,7 +25,7 @@ public class HospitalController {
 
     @PostMapping
     public ResponseEntity<Hospital> criar(@Valid @RequestBody Hospital hospital) {
-        return ResponseEntity.ok(service.salvar(hospital));
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.salvar(hospital));
     }
 
     @DeleteMapping("/{id}")
